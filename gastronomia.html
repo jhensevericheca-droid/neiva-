@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ciudad Urbana</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      color: #f5f6fa;
+      background: linear-gradient(to bottom right, #1b1b2f, #162447);
+      overflow-x: hidden;
+    }
+
+    /* --- Menú desplegable tipo glass --- */
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: rgba(255,255,255,0.08);
+      color: #f5f6fa;
+      border: none;
+      padding: 10px 14px;
+      font-size: 22px;
+      border-radius: 4px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      z-index: 1001;
+      transition: 0.3s;
+    }
+    .menu-btn:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -260px;
+      width: 240px;
+      height: 100vh;
+      background: rgba(25, 25, 35, 0.9);
+      backdrop-filter: blur(10px);
+      transition: 0.4s;
+      z-index: 1000;
+      padding-top: 70px;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.4);
+    }
+    .sidebar.open {
+      left: 0;
+    }
+    .sidebar h2 {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 30px;
+      color: #00a8ff;
+    }
+    .sidebar a {
+      display: block;
+      color: #f5f6fa;
+      text-decoration: none;
+      margin: 12px 0;
+      font-size: 17px;
+      padding: 8px 20px;
+      transition: 0.3s;
+    }
+    .sidebar a:hover {
+      background: rgba(255,255,255,0.1);
+      border-left: 3px solid #00a8ff;
+    }
+
+    /* --- Contenido principal --- */
+    .content {
+      padding: 90px 30px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+      color: #00a8ff;
+      letter-spacing: 1px;
+    }
+    p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 30px auto;
+      color: #dcdde1;
+      line-height: 1.6;
+    }
+
+    /* --- Slider --- */
+    .slider {
+      position: relative;
+      width: 90%;
+      max-width: 900px;
+      height: 420px;
+      margin: 50px auto;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    .slider img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .slider img.active {
+      display: block;
+      animation: fade 1s ease-in-out;
+    }
+    @keyframes fade {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    /* --- Botón Saber más centrado flotante --- */
+    .btn-float {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #00a8ff, #273c75);
+      color: white;
+      padding: 16px 50px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      cursor: pointer;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      z-index: 1002;
+    }
+    .btn-float:hover {
+      transform: translateX(-50%) scale(1.05);
+      background: linear-gradient(135deg, #0097e6, #40739e);
+    }
+
+    /* --- Sección inferior --- */
+    #info {
+      margin-top: 120px;
+      padding: 70px 40px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 8px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(6px);
+    }
+
+    #info h2 {
+      color: #00a8ff;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      .btn-float { padding: 12px 35px; font-size: 16px; }
+      .slider { height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <div class="sidebar" id="sidebar">
+    <h2>Mas de Neiva</h2>
+    <a href="index.html">Inicio</a>
+    <a href="historia.html">Historia</a>
+    <a href="gastronomia.html">Gastronomia</a>
+    <a href="clima.html">Clima</a>
+    <a href="flora.html">Flora</a>
+    <a href="artesanias.html">Artesanias</a>
+    <a href="turismo.html">Sitios turisticos</a>
+    <a href="turis.html">Plan turistico</a>
+  </div>
+
+  <div class="content">
+    <h1 id="titulo"></h1>
+    <p id="descripcion"></p>
+
+    <div class="slider" id="slider">
+      <img id="g1" class="active">
+      <img id="g2">
+      <img id="g3">
+      <img id="g4">
+      <img id="g5">
+      <img id="g6">
+      <img id="g7">
+    </div>
+
+    <div id="info">
+      <h2 id="infoTitulo"></h2>
+      <p id="infoTexto"></p>
+    </div>
+  </div>
+
+  <button class="btn-float" onclick="abrirMenuYBajar()">Saber más</button>
+
+  <script>
+    // --- Diccionario dinámico ---
+    const datosCiudad = {
+      nombre: "Neiva",
+      descripcion: "Gastronomia de Neiva",
+      infoTitulo: "Historia de los Platos Principales: Íconos de la Identidad Opita",
+      infoTexto: "1. El Asado Huilense: El Símbolo Cultural del Departamento El Asado Huilense es, sin duda, el plato culinario más representativo y un verdadero ícono del Huila. Su historia está intrínsecamente ligada a las grandes fiestas campesinas y a las celebraciones religiosas, en especial las de San Pedro y San Juan, donde su preparación se convierte en un ritual comunitario. Orígenes y Tradición: Es una receta de gran valor cultural, celosamente transmitida a través de las generaciones en los hogares huilenses. La preparación tradicional implica la carne de cerdo adobada con una mezcla secreta de especias, que incluye ingredientes ácidos y aromáticos. La Técnica: Su autenticidad reside en el lento proceso de cocción, que originalmente se realizaba en un horno de leña o de barro. Esta técnica de cocción prolongada y a baja temperatura, que requiere dedicación y tiempo, es fundamental para lograr una carne tierna, jugosa y con el sabor profundamente penetrado del adobo, lo cual es parte de la identidad cultural. Evolución: Aunque nació como un manjar exclusivo de ocasiones especiales, la demanda y el orgullo regional han llevado a que hoy se encuentre diariamente en restaurantes especializados en Neiva y a lo largo de los municipios del Huila, permitiendo a locales y visitantes disfrutar de este tesoro gastronómico en cualquier momento. 2. El Tamal Huilense: La Herencia del Maíz El tamal es una preparación con profundas raíces prehispánicas en América, donde el maíz era el alimento fundamental. Las culturas ancestrales ya utilizaban hojas (de plátano o bijao) para envolver la masa de maíz y cocerla al vapor. Fusión Cultural: Con la llegada española, la receta indígena se enriqueció. Se incorporaron nuevos ingredientes como la carne de cerdo y pollo, adaptando la preparación original a los nuevos recursos disponibles. Diferenciación Regional: El Tamal Huilense se distingue claramente. Utiliza la hoja de bijao para la envoltura, que le otorga un aroma y sabor característico inconfundible. A diferencia de variantes de otras regiones (como el tolimense de arroz), la base de la masa en el Huila es de maíz cocido y molido. El relleno incluye trozos de carne de cerdo, pollo, huevo cocido y verduras. 3. La Lechona Huilense: El Toque del Arroz La Lechona tiene una historia que se remonta a la época de la Conquista, influenciada por el asado castellano ibérico (preparación que solía servirse a personas de alta alcurnia).Adaptación Local: Los nativos del Nuevo Reino de Granada adaptaron la receta europea a los ingredientes locales, sustituyendo o complementando y dándole un giro que hoy es totalmente tradicional. La Distinción Huilense: La principal y crucial diferencia con la lechona del vecino Tolima es la adición de arroz en la preparación huilense. Esta modificación se hizo popular alrededor de la década de 1940, gracias a la creciente abundancia del cultivo de arroz en la región. La lechona huilense se caracteriza por su relleno de carne de cerdo y arroz sazonado, mientras que la tolimense auténtica se limita a carne y arveja amarilla. 4. Viudo de Bocachico: Sabor a Río Magdalena El Viudo de Bocachico es un símbolo de la cultura ribereña de los departamentos que colindan con el río Magdalena, la principal arteria fluvial de Colombia. El Origen: Nació de la necesidad y la abundancia, especialmente durante la temporada de subienda (migración masiva de peces río arriba). Los pescadores crearon una receta sencilla que capitaliza el pescado fresco (generalmente bocachico, capaz o bagre). Preparación: El pescado se cocina al vapor, envuelto en hojas de plátano junto a productos de la tierra: yuca, plátano verde y papa. Este método de cocción al vapor en hoja concentra los sabores y mantiene la humedad del pescado. El Nombre: La denominación viudo proviene de leyendas populares o tradiciones que hacen referencia al pescado solo (viudo) en su preparación, ya que no lleva otros tipos de carnes en su cocción, solo el pescado y los tubérculos de acompañamiento. Postres y Panadería: Dulzura y Tradición Ancestral 1. Bizcochos de Achira: El Sabor Ancestral La historia de los Bizcochos de Achira se remonta directamente a la planta de achira o sagú (Canna edulis), un cultivo fundamental de las comunidades indígenas locales. Uso Prehispánico: Las comunidades ancestrales extraían la harina o almidón de la raíz de esta planta para diversas preparaciones. Evolución: Con el tiempo, la técnica y la receta evolucionaron hasta convertirse en las populares y distintivas galletas delgadas, secas y crocantes que son hoy un emblema del Huila. Son el acompañamiento perfecto para el café y un souvenir gastronómico de la región. El municipio de Altamira es particularmente famoso por su tradición y producción de achiras. 2. Insulso: El Contrapunto Suave El Insulso es un postre o dulce tradicional con una función culinaria específica: servir de contrapunto suave y dulce a la intensidad de sabor y grasa del Asado Huilense. Composición: Es una preparación de sabor muy suave, hecha a base de almidón de maíz o de achira, con un toque de dulzor. Su textura es gelatinosa y delicada. Función: Su rol tradicional es limpiar el paladar después de la carne, ofreciendo una nota de ligereza que equilibra la pesadez del plato principal.3. Juanvalerios: La Cocina Campesina Los Juanvalerios son un claro ejemplo de la cocina campesina de aprovechamiento, que utiliza ingredientes básicos y disponibles en la finca para crear un acompañamiento delicioso. Composición: Se trata de plátano maduro frito acompañado de trozos de chicharrón (piel de cerdo frita). Es un plato calórico y sabroso que forma parte de la dieta local y de las tradiciones de compartir en familia, especialmente como parte de un desayuno o un bocado. Aunque carecen de una historia formal y documentada como los otros platos, son una parte integral del día a día gastronómico.",
+      imagenes: [
+        "g1.jpg",
+        "g2.jpg",
+        "g3.jpg",
+        "g4.jpg",
+        "g5.jpg",
+        "g6.jpg",
+        "g7.jpg",
+      ]
+    };
+
+    // --- Insertar datos ---
+    document.getElementById("titulo").innerText = datosCiudad.nombre;
+    document.getElementById("descripcion").innerText = datosCiudad.descripcion;
+    document.getElementById("infoTitulo").innerText = datosCiudad.infoTitulo;
+    document.getElementById("infoTexto").innerText = datosCiudad.infoTexto;
+
+    const imgs = document.querySelectorAll("#slider img");
+    imgs.forEach((img, i) => img.src = datosCiudad.imagenes[i]);
+    let current = 0;
+    setInterval(() => {
+      imgs[current].classList.remove("active");
+      current = (current + 1) % imgs.length;
+      imgs[current].classList.add("active");
+    }, 4000);
+
+    // --- Menú lateral --- 
+    function toggleMenu() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    // --- Botón Saber Más: abre menú y baja ---
+    function abrirMenuYBajar() {
+      const sidebar = document.getElementById("sidebar");
+      sidebar.classList.add("open");
+      setTimeout(() => {
+        document.getElementById("info").scrollIntoView({ behavior: "smooth" });
+      }, 400); // espera que el menú se abra antes de bajar
+    }
+  </script>
+</body>
+</html>
